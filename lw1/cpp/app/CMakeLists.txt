@@ -1,0 +1,5 @@
+add_executable(merge_sort_benchmark merge_sort_main.cpp)
+target_link_libraries(merge_sort_benchmark PRIVATE common merge_sort_single merge_sort_parallel)
+if (ENABLE_OPENCL)
+  target_link_libraries(merge_sort_benchmark PRIVATE merge_sort_opencl)
+endif()
